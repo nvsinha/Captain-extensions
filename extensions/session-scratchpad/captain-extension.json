@@ -1,10 +1,10 @@
 {
-  "$schema": "../../schemas/ghostex-extension.schema.json",
+  "$schema": "../../schemas/captain-extension.schema.json",
   "name": "session-scratchpad",
   "title": "Session Scratchpad",
-  "description": "Keep lightweight Markdown notes that follow the active Ghostex session.",
+  "description": "Keep lightweight Markdown notes that follow the active Captain session.",
   "version": "0.1.1",
-  "author": "Ghostex",
+  "author": "Captain",
   "icon": "icon.svg",
   "categories": ["Productivity"],
   "placements": ["chat-bar"],

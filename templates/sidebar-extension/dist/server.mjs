@@ -1,16 +1,16 @@
-// A sidebar extension's server: Ghostex starts it while the extension is on and gives it
-// GHOSTEX_API_URL and GHOSTEX_API_TOKEN, which reach the extension API (/api/ext/v1) for this
+// A sidebar extension's server: Captain starts it while the extension is on and gives it
+// CAPTAIN_API_URL and CAPTAIN_API_TOKEN, which reach the extension API (/api/ext/v1) for this
 // extension only. It fills the "projects" block from /projects and refreshes it when projects
-// change or the Refresh button is tapped. The Today checklist needs no code: Ghostex applies the
+// change or the Refresh button is tapped. The Today checklist needs no code: Captain applies the
 // user's ticks, adds, renames and deletes itself and tells this server (checklistEdited).
 import { createServer } from "node:http";
 
 const port = Number.parseInt(process.argv[2] ?? "", 10);
 if (!Number.isInteger(port) || port < 1) {
-  throw new Error("Ghostex must supply a valid {port} argument");
+  throw new Error("Captain must supply a valid {port} argument");
 }
-const api = `${process.env.GHOSTEX_API_URL}/api/ext/v1`;
-const headers = { authorization: `Bearer ${process.env.GHOSTEX_API_TOKEN}`, "content-type": "application/json" };
+const api = `${process.env.CAPTAIN_API_URL}/api/ext/v1`;
+const headers = { authorization: `Bearer ${process.env.CAPTAIN_API_TOKEN}`, "content-type": "application/json" };
 
 async function call(method, route, body) {
   const response = await fetch(`${api}/${route}`, { method, headers, body: body && JSON.stringify(body) });
@@ -31,7 +31,7 @@ async function showProjects() {
       {
         title: "All projects",
         icon: "folder",
-        // A project item gets its name, live status and menu from Ghostex, and a click opens it.
+        // A project item gets its name, live status and menu from Captain, and a click opens it.
         items: projects.slice(0, 50).map((project) => ({ project: project.projectId })),
       },
     ],

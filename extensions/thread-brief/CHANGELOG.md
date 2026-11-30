@@ -6,13 +6,13 @@
   button in the window's header and the Work panel are unchanged.
 - It runs no server any more, and no longer asks for the See your sessions and Open projects and
   sessions permissions that only the list needed.
-- It is published only in the store catalog newer Ghostex reads (`catalog-v3.json`). Ghostex 11.8.0
+- It is published only in the store catalog newer Captain reads (`catalog-v3.json`). Captain 11.8.0
   to 11.11.0 keep reading the older catalog and stay on 0.3.0, and are not offered this version.
 
 ## [Work items: work items for any session] - {PR_MERGE_DATE}
 
-- Thread brief is now Work items. Ordinary sessions keep their own work items with Ghostex's own
-  commands (`ghostex work item …`), in the same Work panel, dock rows and phone sheet as a
+- Thread brief is now Work items. Ordinary sessions keep their own work items with Captain's own
+  commands (`captain work item …`), in the same Work panel, dock rows and phone sheet as a
   coordinator's, under a Topic you can rewrite with a click.
 - A Work button in the window's header opens the panel; the Briefs list is now the Work list.
 - The skill is now **work-items**, and it is in place only while the extension is on.

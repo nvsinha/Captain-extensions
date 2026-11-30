@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/maddada/Ghostex-extensions/main/schemas/ghostex-extension.schema.json",
-  "title": "Ghostex extension manifest",
-  "description": "Manifest for one reviewed Ghostex extension. The name must equal the containing extension folder name.",
+  "$id": "https://raw.githubusercontent.com/nvsinha/Captain-extensions/main/schemas/captain-extension.schema.json",
+  "title": "Captain extension manifest",
+  "description": "Manifest for one reviewed Captain extension. The name must equal the containing extension folder name.",
   "type": "object",
   "allOf": [
     {
@@ -38,7 +38,7 @@
       "properties": {
         "$schema": {
           "type": "string",
-          "description": "Path or URL to the Ghostex extension manifest schema."
+          "description": "Path or URL to the Captain extension manifest schema."
         },
         "name": {
           "type": "string",
@@ -102,14 +102,14 @@
               "agents.note"
             ]
           },
-          "description": "Host capabilities requested by the extension and shown for install consent. projects.read, sessions.read, sessions.open, agents.start, agents.message (an agent may message the extension about its own thread) sessions.message (after a tap on a thread's panel, the extension may send that thread one short message) and agents.note (its agentNote joins the note ordinary agent sessions get when they start) are the scoped permissions of sidebar extensions: they reach only the extension API (/api/ext/v1) and the panel actions Ghostex runs."
+          "description": "Host capabilities requested by the extension and shown for install consent. projects.read, sessions.read, sessions.open, agents.start, agents.message (an agent may message the extension about its own thread) sessions.message (after a tap on a thread's panel, the extension may send that thread one short message) and agents.note (its agentNote joins the note ordinary agent sessions get when they start) are the scoped permissions of sidebar extensions: they reach only the extension API (/api/ext/v1) and the panel actions Captain runs."
         },
         "agentNote": {
           "type": "string",
           "minLength": 1,
           "maxLength": 400,
           "pattern": "^[^\\n]+$",
-          "description": "One short line Ghostex adds to the note ordinary agent sessions (not coordinators or their threads) get when they start or resume, while the extension is installed, on and granted agents.note (Ghostex 11.8 and newer). Needs the agents.note permission."
+          "description": "One short line Captain adds to the note ordinary agent sessions (not coordinators or their threads) get when they start or resume, while the extension is installed, on and granted agents.note (Captain 11.8 and newer). Needs the agents.note permission."
         },
         "skill": {
           "type": "object",
@@ -118,7 +118,7 @@
             "name",
             "path"
           ],
-          "description": "An agent skill the extension ships (Ghostex 11.8 and newer). Ghostex asks whether to install it for the user's coding agents when the extension is installed, and removes it with the extension.",
+          "description": "An agent skill the extension ships (Captain 11.8 and newer). Captain asks whether to install it for the user's coding agents when the extension is installed, and removes it with the extension.",
           "properties": {
             "name": {
               "type": "string",
@@ -268,7 +268,7 @@
     },
     "sidebarExtension": {
       "type": "object",
-      "description": "Sidebar content drawn by Ghostex from a panel document (schemas/ghostex-sidebar-panel.schema.json): its own sidebar mode, sections in the Projects list, and/or a side panel view. With none of them it draws nothing and only brings a skill or an agentNote, like Work items; that one is published only in catalog-v3.json, because Ghostex 11.8.0 to 11.11.0 refuse its manifest. Ghostex 11.8 and newer.",
+      "description": "Sidebar content drawn by Captain from a panel document (schemas/captain-sidebar-panel.schema.json): its own sidebar mode, sections in the Projects list, and/or a side panel view. With none of them it draws nothing and only brings a skill or an agentNote, like Work items; that one is published only in catalog-v3.json, because Captain 11.8.0 to 11.11.0 refuse its manifest. Captain 11.8 and newer.",
       "required": [
         "kind"
       ],
@@ -334,7 +334,7 @@
           "$ref": "#/$defs/sidePanel"
         },
         "server": {
-          "description": "Optional: a command server for outside data and custom actions (it gets GHOSTEX_API_URL and GHOSTEX_API_TOKEN and runs while the extension is on), or a static folder. A panel that only shows its own JSON needs no server.",
+          "description": "Optional: a command server for outside data and custom actions (it gets CAPTAIN_API_URL and CAPTAIN_API_TOKEN and runs while the extension is on), or a static folder. A panel that only shows its own JSON needs no server.",
           "oneOf": [
             {
               "$ref": "#/$defs/server/oneOf/0"
@@ -415,7 +415,7 @@
         "panel": {
           "type": "string",
           "pattern": "\\.json$",
-          "description": "Relative path to the first panel document (schemas/ghostex-sidebar-panel.schema.json). An empty panel when absent."
+          "description": "Relative path to the first panel document (schemas/captain-sidebar-panel.schema.json). An empty panel when absent."
         }
       }
     },
@@ -460,7 +460,7 @@
             "static": {
               "type": "string",
               "minLength": 1,
-              "description": "Relative directory containing the self-contained web bundle Ghostex serves."
+              "description": "Relative directory containing the self-contained web bundle Captain serves."
             }
           },
           "additionalProperties": false
@@ -475,7 +475,7 @@
             "command": {
               "type": "string",
               "minLength": 1,
-              "description": "Server launch command. Ghostex substitutes {port}, {projectPath}, {projectName}, {sessionId}, {worktree}, and {worktreeBranch}."
+              "description": "Server launch command. Captain substitutes {port}, {projectPath}, {projectName}, {sessionId}, {worktree}, and {worktreeBranch}."
             },
             "cwd": {
               "type": "string",
@@ -501,7 +501,7 @@
               "type": "string",
               "format": "uri",
               "pattern": "^(?:https://|http://(?:localhost|127(?:\\.(?:[0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])){3}|\\[::1\\])(?::[0-9]+)?(?:[/?#]|$))",
-              "description": "Absolute remote URL Ghostex opens directly in a top-level view. https is required unless the host is loopback. A url server has no cwd, readiness, or install."
+              "description": "Absolute remote URL Captain opens directly in a top-level view. https is required unless the host is loopback. A url server has no cwd, readiness, or install."
             }
           },
           "additionalProperties": false
@@ -517,7 +517,7 @@
         "httpGet": {
           "type": "string",
           "pattern": "^/",
-          "description": "HTTP path Ghostex polls on the allocated loopback port until it returns 200."
+          "description": "HTTP path Captain polls on the allocated loopback port until it returns 200."
         },
         "timeoutSeconds": {
           "type": "integer",
@@ -561,7 +561,7 @@
         "command": {
           "type": "string",
           "minLength": 1,
-          "description": "Command run in a Ghostex terminal. Supports {projectPath}, {projectName}, {sessionId}, {worktree}, and {worktreeBranch}."
+          "description": "Command run in a Captain terminal. Supports {projectPath}, {projectName}, {sessionId}, {worktree}, and {worktreeBranch}."
         },
         "cwd": {
           "type": "string",
@@ -575,7 +575,7 @@
             "type": "string",
             "minLength": 1
           },
-          "description": "Executable names Ghostex checks before launch."
+          "description": "Executable names Captain checks before launch."
         }
       },
       "additionalProperties": false

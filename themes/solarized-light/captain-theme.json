@@ -1,5 +1,5 @@
 {
-  "$schema": "../../schemas/ghostex-theme.schema.json",
+  "$schema": "../../schemas/captain-theme.schema.json",
   "name": "solarized-light",
   "kind": "theme",
   "title": "Solarized Light",

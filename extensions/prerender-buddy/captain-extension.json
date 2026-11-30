@@ -1,5 +1,5 @@
 {
-  "$schema": "../../schemas/ghostex-extension.schema.json",
+  "$schema": "../../schemas/captain-extension.schema.json",
   "name": "prerender-buddy",
   "title": "Prerender Buddy",
   "description": "Open your Prerender Buddy workspace beside your agent to review AI visibility, crawler access, website health, and articles.",

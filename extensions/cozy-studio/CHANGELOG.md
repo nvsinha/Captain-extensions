@@ -21,7 +21,7 @@
 - Start, restart and stop Studio from the panel on Windows. Start runs
   `bun run scripts/dev.ts` in Studio's folder, which the panel learns from a
   running Studio, with a hidden console of its own so it keeps running after
-  Ghostex closes. It never starts a second Studio while one runs or its ports
+  Captain closes. It never starts a second Studio while one runs or its ports
   are taken. Restart uses Studio's own restart when it can. Stop asks Studio to
   shut down by itself and ends only Studio's processes if it is still up 15
   seconds later. Stop and Restart ask first when jobs are running or queued. Open
@@ -32,7 +32,7 @@
   in 10 minutes. Stop in the panel pauses it until the next Start. The panel
   keeps the time of each outage and shows the last one.
 - One server at a time: the extension's server exits within 5 seconds when the
-  Ghostex that started it goes away, so a Ghostex restart or update leaves no
+  Captain that started it goes away, so a Captain restart or update leaves no
   server behind. Only one server keeps Studio running, through `keeper.lock` in
   the extension's data folder, and it reads `keeper.json` again before each
   start, so a Stop in another server's panel pauses it.

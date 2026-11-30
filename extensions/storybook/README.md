@@ -1,7 +1,7 @@
 # Storybook
 
-Open the active project's Storybook component workshop as a full Ghostex view.
-Ghostex starts Storybook on an allocated loopback port, waits until it is ready,
+Open the active project's Storybook component workshop as a full Captain view.
+Captain starts Storybook on an allocated loopback port, waits until it is ready,
 and stops the process when it is no longer needed.
 
 ## Requirements

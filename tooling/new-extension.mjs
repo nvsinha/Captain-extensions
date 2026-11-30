@@ -40,14 +40,14 @@ export function scaffoldExtension(templateName, extensionId) {
     throw new Error(`Extension already exists: extensions/${extensionId}`);
   }
 
-  const sourceManifestPath = join(sourceDirectory, 'ghostex-extension.json');
+  const sourceManifestPath = join(sourceDirectory, 'captain-extension.json');
   const manifest = JSON.parse(readFileSync(sourceManifestPath, 'utf8'));
   manifest.name = extensionId;
   // The skill a template ships is named after the extension, in the manifest and in its SKILL.md.
   if (manifest.skill) manifest.skill.name = extensionId;
   const errors = validateManifest(manifest, { folderName: extensionId });
   if (errors.length > 0) {
-    throw new Error(errors.map((error) => `ghostex-extension.json: ${error}`).join('\n'));
+    throw new Error(errors.map((error) => `captain-extension.json: ${error}`).join('\n'));
   }
 
   mkdirSync(extensionsRoot, { recursive: true });
@@ -58,7 +58,7 @@ export function scaffoldExtension(templateName, extensionId) {
       force: false,
     });
     writeFileSync(
-      join(destinationDirectory, 'ghostex-extension.json'),
+      join(destinationDirectory, 'captain-extension.json'),
       `${JSON.stringify(manifest, null, 2)}\n`,
     );
     if (manifest.skill) {

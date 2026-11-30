@@ -1,7 +1,7 @@
 # Workbench
 
-Your projects as a map, and a Today list, drawn by Ghostex in the sidebar.
-Needs Ghostex 11.8 or newer.
+Your projects as a map, and a Today list, drawn by Captain in the sidebar.
+Needs Captain 11.8 or newer.
 
 - **Workbench mode**: the map button in the sidebar's top row shows Workbench
   instead of your projects. The Map tab groups your projects by the folder they
@@ -25,5 +25,5 @@ Workbench.
 - `sessions.read`: reads when your sessions were last active, for the chart.
 - `sessions.open`: opens a project when you click it.
 
-Workbench runs a small Node server while it is on; it talks only to Ghostex on
+Workbench runs a small Node server while it is on; it talks only to Captain on
 this computer.

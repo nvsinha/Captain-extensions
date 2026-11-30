@@ -1,10 +1,10 @@
 {
-  "$schema": "../../schemas/ghostex-extension.schema.json",
+  "$schema": "../../schemas/captain-extension.schema.json",
   "name": "lazygit",
   "title": "Lazygit",
   "description": "Manage the active project's Git repository with Lazygit in a terminal pane.",
   "version": "0.1.0",
-  "author": "Ghostex",
+  "author": "Captain",
   "icon": "icon.svg",
   "categories": [
     "Developer Tools"

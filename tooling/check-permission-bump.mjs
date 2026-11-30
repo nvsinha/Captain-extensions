@@ -73,7 +73,7 @@ export function checkPermissionBumps(baseRef) {
   if (baseCommit.status !== 0) throw new Error(`Base git ref does not exist: ${baseRef}`);
   const failures = [];
   for (const extensionDir of manifestDirectories()) {
-    const manifestPath = join(extensionDir, 'ghostex-extension.json');
+    const manifestPath = join(extensionDir, 'captain-extension.json');
     if (!existsSync(manifestPath)) continue;
     const current = JSON.parse(readFileSync(manifestPath, 'utf8'));
     const base = manifestAtRef(baseRef, manifestPath);

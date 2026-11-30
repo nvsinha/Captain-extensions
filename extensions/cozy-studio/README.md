@@ -1,12 +1,12 @@
 # Cozy Studio
 
 See what your local [Cozy Studio](https://github.com/gvastethecreator/cozy-studio)
-is doing without leaving Ghostex: image jobs in progress, failed batches, jobs
+is doing without leaving Captain: image jobs in progress, failed batches, jobs
 to review, your ChatGPT usage and the Library images that still have no tags or
 collection. On Windows it also starts, restarts and stops Studio, and can keep
-it running. Ghostex draws
-it with its own rows, so it matches both themes and also shows on the Ghostex
-phone app. Needs Ghostex 11.8 or newer and Cozy Studio 0.3.0 or newer on this
+it running. Captain draws
+it with its own rows, so it matches both themes and also shows on the Captain
+phone app. Needs Captain 11.8 or newer and Cozy Studio 0.3.0 or newer on this
 computer: the clean Stop, the disk and database figures and stuck jobs come
 from that release.
 
@@ -59,7 +59,7 @@ Apart from Stop, Restart, Update and Keep Studio running, which end or rerun
 the jobs Studio has in flight, the extension never starts, retries or cancels
 jobs, changes settings or touches Library files. It reads Studio's logs.
 
-Ghostex's extension API has no notifications or toasts (an extension can only
+Captain's extension API has no notifications or toasts (an extension can only
 draw its panel and handle its taps), so the panel shows finished batches and
 failed jobs but does not pop up a notice.
 
@@ -69,8 +69,8 @@ On Windows, the panel controls a Studio that runs from its Git checkout with
 `bun run dev` (`scripts/dev.ts`):
 
 - **Start** runs `bun run scripts/dev.ts` in Studio's folder through Windows'
-  process service. Studio gets a hidden console of its own, outside Ghostex and
-  any terminal, so it keeps running after Ghostex or an agent session closes,
+  process service. Studio gets a hidden console of its own, outside Captain and
+  any terminal, so it keeps running after Captain or an agent session closes,
   and a Ctrl+C in another terminal does not reach it. Its output goes to
   `logs\dev-restart.log` in Studio's folder. Start refuses while Studio
   answers, while anything listens on Studio's ports (17222 and 17223) or while
@@ -101,7 +101,7 @@ not start or stop it.
 ## Keeping Studio running
 
 **Keep Studio running** on the Studio tab (Windows) is off until you turn it
-on, and stays as you left it when Ghostex restarts. While it is on:
+on, and stays as you left it when Captain restarts. While it is on:
 
 - Every 30 seconds the panel checks that something listens on Studio's port, a
   plain connection that costs Studio nothing.
@@ -122,9 +122,9 @@ on, and stays as you left it when Ghostex restarts. While it is on:
   tab lists the last 20 ("Down at 23:41 / Started again at 23:42") with how
   many times in the last 24 hours; tap one to open the logs kept then.
 - Only one server keeps Studio running. The server exits within 5 seconds when
-  the Ghostex that started it goes away, and the server that keeps Studio
+  the Captain that started it goes away, and the server that keeps Studio
   running holds `keeper.lock` in the extension's data folder. Another server
-  waits and takes the lock over when that server or its Ghostex is gone.
+  waits and takes the lock over when that server or its Captain is gone.
 
 Studio runs the jobs it had in flight again when it starts, which can spend
 provider usage again.
@@ -167,7 +167,7 @@ Explorer.
    Read only or higher. The extension reads Studio through the same read-only
    tools agents use, so Studio's Agent access governs it: at Off, the panel
    asks you to turn it on.
-3. Install the extension from **Settings > Extensions** in Ghostex.
+3. Install the extension from **Settings > Extensions** in Captain.
 
 If Studio is not running, the panel says so and follows Studio again within 30
 seconds of its start.
@@ -209,19 +209,19 @@ None.
 
 - `network`: reads Cozy Studio's local HTTP API on `127.0.0.1` (port 17223, or
   the one Studio's `server.json` names). It makes no other network requests
-  besides the scoped local Ghostex API.
+  besides the scoped local Captain API.
 - `agents.start`: **Organize with an agent** opens a new agent with a draft
   prompt. Nothing is sent until you send it. Until you allow it in Settings >
   Extensions, the panel leaves that action out and says how to allow it.
 
 The extension runs a small Node.js server while it is on. The server is not
-sandboxed, and Ghostex shows this when you install the extension. It uses only
+sandboxed, and Captain shows this when you install the extension. It uses only
 Node.js built-ins and has no dependencies. Besides the network, it reads
 Studio's `server.json` and Studio's logs, and keeps Studio's folder, the Keep
 Studio running state and the logs of each outage in its own data folder. To start, restart and stop Studio it runs
 Windows' own tools (PowerShell for the process list and the start, `taskkill`
 for the stop), only when you tap those buttons or, with Keep Studio running on,
-when Studio is down. To open a log it runs Explorer. No Ghostex permission covers this: Ghostex checks permissions on its
+when Studio is down. To open a log it runs Explorer. No Captain permission covers this: Captain checks permissions on its
 own API and panel actions, and these buttons send the tap back to the server.
 
 ## Development
@@ -231,11 +231,11 @@ own API and panel actions, and these buttons send the tap back to the server.
 ```sh
 cp src/server.mjs dist/server.mjs
 node --check dist/server.mjs
-node tooling/validate.mjs extensions/cozy-studio/ghostex-extension.json
+node tooling/validate.mjs extensions/cozy-studio/captain-extension.json
 ```
 
 To develop against another Studio, set `COZY_STUDIO_URL` (for example
-`http://127.0.0.1:17300`) in the server's environment. Ghostex does not set it.
+`http://127.0.0.1:17300`) in the server's environment. Captain does not set it.
 `COZY_STUDIO_DIR` names Studio's folder for Start. `STUDIO_SERVER_PORT`,
 `STUDIO_UI_PORT` and Studio's other `STUDIO_*` variables, and `LOCALAPPDATA`,
 change the ports the panel checks and carry over to the Studio it starts, so a

@@ -14,7 +14,7 @@ const PERMISSIONS = new Set([
   "network",
   "clipboard",
   // Scoped permissions of sidebar extensions: they reach only the extension API (/api/ext/v1)
-  // and the panel actions Ghostex runs.
+  // and the panel actions Captain runs.
   "projects.read",
   "sessions.read",
   "sessions.open",
@@ -489,7 +489,7 @@ export function validateManifestFile(manifestPath) {
   const inputPath = resolve(manifestPath);
   const absolutePath =
     existsSync(inputPath) && statSync(inputPath).isDirectory()
-      ? join(inputPath, "ghostex-extension.json")
+      ? join(inputPath, "captain-extension.json")
       : inputPath;
   let manifest;
   try {
@@ -509,8 +509,8 @@ export function validateManifestFile(manifestPath) {
 }
 
 /**
- * An agent skill the extension ships (Ghostex 11.8 and newer): a folder in the package with SKILL.md.
- * Ghostex asks whether to install it when the extension is installed, and removes it with the extension.
+ * An agent skill the extension ships (Captain 11.8 and newer): a folder in the package with SKILL.md.
+ * Captain asks whether to install it when the extension is installed, and removes it with the extension.
  */
 function validateSkill(skill, errors) {
   if (!requireObject(skill, "manifest.skill", errors)) return;
@@ -521,7 +521,7 @@ function validateSkill(skill, errors) {
   requireRelativePath(skill.path, "manifest.skill.path", errors);
 }
 
-/** The skill folder holds SKILL.md, whose frontmatter `name` is the manifest's, as Ghostex checks at install. */
+/** The skill folder holds SKILL.md, whose frontmatter `name` is the manifest's, as Captain checks at install. */
 function validateSkillFiles(skill, extensionDir) {
   const path = join(extensionDir, skill.path, "SKILL.md");
   if (!existsSync(path)) return [`manifest.skill.path ${skill.path} has no SKILL.md`];
@@ -534,7 +534,7 @@ function validateSkillFiles(skill, extensionDir) {
   return [];
 }
 
-/** The panel files and icons a sidebar extension ships, checked as Ghostex checks them at install. */
+/** The panel files and icons a sidebar extension ships, checked as Captain checks them at install. */
 function validateSidebarFiles(manifest, extensionDir) {
   const errors = [];
   const declared = new Set(manifest.permissions ?? []);
@@ -581,7 +581,7 @@ function defaultManifestPaths() {
     if (!existsSync(parentPath)) continue;
     for (const entry of readdirSync(parentPath, { withFileTypes: true })) {
       if (!entry.isDirectory()) continue;
-      const manifestPath = join(parentPath, entry.name, "ghostex-extension.json");
+      const manifestPath = join(parentPath, entry.name, "captain-extension.json");
       if (existsSync(manifestPath)) paths.push(manifestPath);
     }
   }

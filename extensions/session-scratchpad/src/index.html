@@ -241,7 +241,7 @@
 
     <script>
       (() => {
-        if (window.ghostex?.__bridgeVersion === 1 || window.parent === window) return;
+        if (window.captain?.__bridgeVersion === 1 || window.parent === window) return;
 
         const bridgeVersion = 1;
         let ready = false;
@@ -258,7 +258,7 @@
               try {
                 window.parent.postMessage(
                   {
-                    type: "ghostexChatBarBridgeRequest",
+                    type: "captainChatBarBridgeRequest",
                     bridgeVersion,
                     requestId,
                     method,
@@ -269,7 +269,7 @@
               } catch (error) {
                 pending.delete(requestId);
                 reject(
-                  Object.assign(new Error("Ghostex could not send the extension call."), {
+                  Object.assign(new Error("Captain could not send the extension call."), {
                     code: "operationFailed",
                     cause: error,
                   }),
@@ -284,31 +284,31 @@
           if (event.source !== window.parent || !event.data || typeof event.data !== "object") return;
           const message = event.data;
           if (message.bridgeVersion !== bridgeVersion) return;
-          if (message.type === "ghostexChatBarBridgeReady") {
+          if (message.type === "captainChatBarBridgeReady") {
             if (!ready) {
               ready = true;
               for (const send of queued.splice(0)) send();
             }
             return;
           }
-          if (message.type === "ghostexChatBarBridgeContextChanged") {
+          if (message.type === "captainChatBarBridgeContextChanged") {
             for (const listener of contextListeners) listener(message.context);
             return;
           }
 
           const request = pending.get(typeof message.requestId === "string" ? message.requestId : "");
           if (!request) return;
-          if (message.type === "ghostexChatBarBridgeChunk") {
+          if (message.type === "captainChatBarBridgeChunk") {
             request.onChunk?.(message.chunk);
             return;
           }
-          if (message.type !== "ghostexChatBarBridgeResponse") return;
+          if (message.type !== "captainChatBarBridgeResponse") return;
           pending.delete(message.requestId);
           if (message.ok) request.resolve(message.result);
           else {
             const error = message.error ?? {};
             request.reject(
-              Object.assign(new Error(error.message || "Ghostex extension call failed."), error),
+              Object.assign(new Error(error.message || "Captain extension call failed."), error),
             );
           }
         });
@@ -339,7 +339,7 @@
             setBadge: (lines) => call("ui.setBadge", { lines }),
           }),
         };
-        Object.defineProperty(window, "ghostex", {
+        Object.defineProperty(window, "captain", {
           configurable: false,
           enumerable: true,
           value: Object.freeze(api),
@@ -353,7 +353,7 @@
         const status = document.getElementById("status");
         const editMode = document.getElementById("edit-mode");
         const previewMode = document.getElementById("preview-mode");
-        const ghostex = window.ghostex;
+        const captain = window.captain;
         let activeSessionId = null;
         let pendingSave = null;
         let saveTimer = null;
@@ -481,10 +481,10 @@
         };
 
         const persist = (save) => {
-          if (!ghostex) return Promise.resolve();
+          if (!captain) return Promise.resolve();
           if (activeSessionId === save.sessionId) setStatus("Saving…");
           const operation = saveChain.then(() =>
-            ghostex.storage.set(`notes:${save.sessionId}`, save.text),
+            captain.storage.set(`notes:${save.sessionId}`, save.text),
           );
           saveChain = operation.catch(() => undefined);
           return operation.then(
@@ -541,7 +541,7 @@
           sessionLabel.textContent = session.title || session.alias || `Session ${activeSessionId}`;
           setStatus("Loading…");
           try {
-            const note = await ghostex.storage.get(`notes:${activeSessionId}`);
+            const note = await captain.storage.get(`notes:${activeSessionId}`);
             if (generation !== contextGeneration) return;
             editor.value = typeof note === "string" ? note : "";
             editor.disabled = false;
@@ -557,14 +557,14 @@
         editMode.addEventListener("click", () => showMode("edit"));
         previewMode.addEventListener("click", () => showMode("preview"));
 
-        if (!ghostex) {
-          sessionLabel.textContent = "Ghostex bridge unavailable";
-          setStatus("Open this extension inside Ghostex", true);
+        if (!captain) {
+          sessionLabel.textContent = "Captain bridge unavailable";
+          setStatus("Open this extension inside Captain", true);
           return;
         }
 
-        ghostex.onContextChange((context) => void applyContext(context));
-        ghostex.context().then(applyContext, (error) => {
+        captain.onContextChange((context) => void applyContext(context));
+        captain.context().then(applyContext, (error) => {
           sessionLabel.textContent = "Could not read session context";
           setStatus(error instanceof Error ? error.message : "Context unavailable", true);
         });

@@ -37,7 +37,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if ! gh release view store >/dev/null 2>&1; then
-            gh release create store --target "$GITHUB_SHA" --title "Ghostex Extension Store" --notes "Rolling Ghostex extension catalog."
+            gh release create store --target "$GITHUB_SHA" --title "Captain Extension Store" --notes "Rolling Captain extension catalog."
           fi
           # Order matters, so that no catalog ever names a file that is not there: first the zips
           # and pictures (replacing a file of the same name), then the catalogs that name them,

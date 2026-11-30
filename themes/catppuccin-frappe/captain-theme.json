@@ -1,9 +1,9 @@
 {
-  "$schema": "../../schemas/ghostex-theme.schema.json",
-  "name": "catppuccin-macchiato",
+  "$schema": "../../schemas/captain-theme.schema.json",
+  "name": "catppuccin-frappe",
   "kind": "theme",
-  "title": "Catppuccin Macchiato",
-  "description": "A medium-dark Catppuccin flavour: gentle pastels on a muted navy, with a matching terminal palette.",
+  "title": "Catppuccin Frappé",
+  "description": "The lightest of the dark Catppuccin flavours: subdued pastels on a cool grey-blue, with a matching terminal palette.",
   "author": "Cagatay Ünlü",
   "version": "1.0.0",
   "categories": [

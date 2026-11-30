@@ -1,15 +1,15 @@
 {
-  "$schema": "../../schemas/ghostex-extension.schema.json",
+  "$schema": "../../schemas/captain-extension.schema.json",
   "name": "terminal-extension",
   "title": "Terminal Extension",
-  "description": "A minimal command launched in a real Ghostex terminal pane.",
+  "description": "A minimal command launched in a real Captain terminal pane.",
   "version": "0.1.0",
   "author": "Your Name",
   "icon": "icon.svg",
   "categories": ["Developer Tools"],
   "kind": "terminal-pane",
   "terminal": {
-    "command": "printf 'Hello from a Ghostex terminal extension\\n'",
+    "command": "printf 'Hello from a Captain terminal extension\\n'",
     "cwd": "{projectPath}"
   },
   "permissions": ["exec"]

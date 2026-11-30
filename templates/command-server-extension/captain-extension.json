@@ -1,8 +1,8 @@
 {
-  "$schema": "../../schemas/ghostex-extension.schema.json",
+  "$schema": "../../schemas/captain-extension.schema.json",
   "name": "command-server-extension",
   "title": "Command Server Extension",
-  "description": "A minimal Ghostex view backed by a host-managed Node HTTP server.",
+  "description": "A minimal Captain view backed by a host-managed Node HTTP server.",
   "version": "0.1.0",
   "author": "Your Name",
   "icon": "icon.svg",

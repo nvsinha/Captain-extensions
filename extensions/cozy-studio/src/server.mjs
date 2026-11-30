@@ -1,5 +1,5 @@
-// Cozy Studio's sidebar server. Ghostex starts it while the extension is on and gives it
-// GHOSTEX_API_URL and GHOSTEX_API_TOKEN, which reach the extension API (/api/ext/v1) for this
+// Cozy Studio's sidebar server. Captain starts it while the extension is on and gives it
+// CAPTAIN_API_URL and CAPTAIN_API_TOKEN, which reach the extension API (/api/ext/v1) for this
 // extension only. It reads a running Cozy Studio (https://github.com/gvastethecreator/cozy-studio)
 // on this computer and draws what it is doing in the panel. It never changes Studio's jobs,
 // settings or Library; on request it runs Studio's own update, on Windows the panel also starts,
@@ -25,11 +25,11 @@ import { dirname, isAbsolute, join } from "node:path";
 
 const port = Number.parseInt(process.argv[2] ?? "", 10);
 if (!Number.isInteger(port) || port < 1) {
-  throw new Error("Ghostex must supply a valid {port} argument");
+  throw new Error("Captain must supply a valid {port} argument");
 }
-const api = `${process.env.GHOSTEX_API_URL}/api/ext/v1`;
-const token = process.env.GHOSTEX_API_TOKEN;
-const ghostexHeaders = { authorization: `Bearer ${token}`, "content-type": "application/json" };
+const api = `${process.env.CAPTAIN_API_URL}/api/ext/v1`;
+const token = process.env.CAPTAIN_API_TOKEN;
+const captainHeaders = { authorization: `Bearer ${token}`, "content-type": "application/json" };
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
@@ -115,7 +115,7 @@ const state = {
   /** The newest errors in Studio's log, newest first. */
   errors: null,
   /**
-   * Ghostex refuses a whole panel when one action needs a permission the user has not granted, so
+   * Captain refuses a whole panel when one action needs a permission the user has not granted, so
    * the agent action is left out after a refusal that names agents.start. Each studio_status read
    * tries it again, in case the user granted it since.
    */
@@ -481,10 +481,10 @@ function refreshAll() {
 //
 // Studio runs from its checkout with `bun run scripts/dev.ts`, which starts the UI dev server
 // (scripts/dev-ui.ts) and the backend (apps/local-server/src/index.ts) and restarts the backend
-// when it exits with Studio's restart code. Ghostex runs this server inside its own job object,
-// so a child would end with Ghostex. Windows' process service (WMI) starts Studio instead: it
+// when it exits with Studio's restart code. Captain runs this server inside its own job object,
+// so a child would end with Captain. Windows' process service (WMI) starts Studio instead: it
 // belongs to no job or terminal, its console window is hidden and its own, so no Ctrl+C from
-// another terminal reaches it, and it keeps running after Ghostex and agent sessions close.
+// another terminal reaches it, and it keeps running after Captain and agent sessions close.
 
 const CAN_CONTROL = process.platform === "win32";
 const control = {
@@ -499,7 +499,7 @@ const control = {
 };
 
 /** The extension's own folder, kept across restarts: Studio's checkout and Keep Studio running. */
-const dataDir = process.env.GHOSTEX_EXTENSION_DATA_DIR || null;
+const dataDir = process.env.CAPTAIN_EXTENSION_DATA_DIR || null;
 
 function readData(name) {
   try {
@@ -699,7 +699,7 @@ async function startStudio() {
   // COZY_STUDIO_LOG is for development, to keep a test Studio's output out of the checkout.
   const log = process.env.COZY_STUDIO_LOG || join(checkout, "logs", "dev-restart.log");
   mkdirSync(dirname(log), { recursive: true });
-  appendFileSync(log, `\n[${new Date().toISOString()}] Cozy Studio extension for Ghostex: bun run scripts/dev.ts\n`);
+  appendFileSync(log, `\n[${new Date().toISOString()}] Cozy Studio extension for Captain: bun run scripts/dev.ts\n`);
   // WMI gives Studio the user's own environment; Studio's variables set here carry over.
   const settings = Object.entries(process.env)
     .filter(([key, value]) => (/^STUDIO_/i.test(key) || /^LOCALAPPDATA$/i.test(key)) && !/["%\r\n]/.test(value))
@@ -912,9 +912,9 @@ let keeperFailures = [];
 
 const keeping = () => CAN_CONTROL && !!checkout && keeper.on && !keeper.paused && !keeper.gaveUp;
 
-// One keeper at a time. A server left running by an older Ghostex must not start Studio next to
-// this one, so the keeper first takes keeper.lock in the extension's folder: { pid, ghostex }. It
-// takes the lock over when that server, or the Ghostex that started it, is gone, and gives it
+// One keeper at a time. A server left running by an older Captain must not start Studio next to
+// this one, so the keeper first takes keeper.lock in the extension's folder: { pid, captain }. It
+// takes the lock over when that server, or the Captain that started it, is gone, and gives it
 // back when it exits.
 const LOCK = dataDir ? join(dataDir, "keeper.lock") : null;
 let lockOwner = null;
@@ -924,7 +924,7 @@ function holdLock() {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       mkdirSync(dataDir, { recursive: true });
-      writeFileSync(LOCK, JSON.stringify({ pid: process.pid, ghostex: ghostexPids.at(-1) ?? null }), { flag: "wx" });
+      writeFileSync(LOCK, JSON.stringify({ pid: process.pid, captain: captainPids.at(-1) ?? null }), { flag: "wx" });
       return true;
     } catch (error) {
       if (error.code !== "EEXIST") {
@@ -934,7 +934,7 @@ function holdLock() {
     }
     const lock = readData("keeper.lock");
     if (lock?.pid === process.pid) return true;
-    if (Number.isInteger(lock?.pid) && alive(lock.pid) && (!Number.isInteger(lock.ghostex) || alive(lock.ghostex))) {
+    if (Number.isInteger(lock?.pid) && alive(lock.pid) && (!Number.isInteger(lock.captain) || alive(lock.captain))) {
       if (lockOwner !== lock.pid) console.error(`Keep Studio running waits: server ${lock.pid} keeps Studio running.`);
       lockOwner = lock.pid;
       return false;
@@ -982,7 +982,7 @@ async function keepCheck() {
   checking = true;
   let next = KEEP_EVERY;
   try {
-    await ghostexFound;
+    await captainFound;
     if (holdLock()) next = await keepRound();
   } catch (error) {
     console.error(`Keep Studio running: ${error.message}`);
@@ -1831,7 +1831,7 @@ function documentFor() {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Ghostex
+// Captain
 
 let rendering = null;
 let renderAgain = false;
@@ -1849,14 +1849,14 @@ function render() {
     for (const query of ["", "?surface=sidePanel"]) {
       if (written.get(query) === body) continue;
       // A write that never answers would hold every later render, so it gives up after 10 s.
-      const response = await fetch(`${api}/panel${query}`, { method: "PUT", headers: ghostexHeaders, body, signal: AbortSignal.timeout(10 * SECOND) });
+      const response = await fetch(`${api}/panel${query}`, { method: "PUT", headers: captainHeaders, body, signal: AbortSignal.timeout(10 * SECOND) });
       const answer = await response.json().catch(() => ({}));
       if (answer.ok) {
         written.set(query, body);
         continue;
       }
       if (state.agentsGranted && /agents\.start/.test(answer.message ?? "")) {
-        console.error("Ghostex refused the panel because agents.start is not granted; drawing it without the agent action.");
+        console.error("Captain refused the panel because agents.start is not granted; drawing it without the agent action.");
         state.agentsGranted = false;
         renderAgain = true;
         return;
@@ -1877,19 +1877,19 @@ function render() {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Ghostex
+// Captain
 //
-// The server exits when the Ghostex that started it goes away, so a Ghostex restart or update
-// leaves no server behind. Ghostex runs the command through a shell (on Windows gxserver.exe ->
-// pwsh.exe -> node), and that shell can outlive Ghostex, so the server watches its parent and each
+// The server exits when the Captain that started it goes away, so a Captain restart or update
+// leaves no server behind. Captain runs the command through a shell (on Windows gxserver.exe ->
+// pwsh.exe -> node), and that shell can outlive Captain, so the server watches its parent and each
 // ancestor up to the first one that is not a shell. Until that walk is done it watches its parent.
 
 const SHELL = /^(pwsh|powershell|cmd|sh|bash|zsh|dash|fish)(\.exe)?$/i;
-const GHOSTEX_EVERY = 5 * SECOND;
-/** The parent first, Ghostex last. */
-let ghostexPids = [process.ppid];
-/** Settles when the walk up to Ghostex is done, so keeper.lock names Ghostex and not the shell. */
-let ghostexFound = null;
+const CAPTAIN_EVERY = 5 * SECOND;
+/** The parent first, Captain last. */
+let captainPids = [process.ppid];
+/** Settles when the walk up to Captain is done, so keeper.lock names Captain and not the shell. */
+let captainFound = null;
 
 const ANCESTORS = `
 $id = [int]$env:CZ_PID
@@ -1915,19 +1915,19 @@ async function ancestors(pid) {
   return chain;
 }
 
-async function watchGhostex() {
+async function watchCaptain() {
   setInterval(() => {
-    const gone = ghostexPids.find((pid) => !alive(pid)) ?? (process.platform !== "win32" && process.ppid !== ghostexPids[0] ? ghostexPids[0] : null);
+    const gone = captainPids.find((pid) => !alive(pid)) ?? (process.platform !== "win32" && process.ppid !== captainPids[0] ? captainPids[0] : null);
     if (gone == null) return;
-    console.error(`Ghostex (process ${gone}) is gone; this server exits.`);
+    console.error(`Captain (process ${gone}) is gone; this server exits.`);
     process.exit(0);
-  }, GHOSTEX_EVERY).unref();
+  }, CAPTAIN_EVERY).unref();
   try {
     const chain = await ancestors(process.ppid);
-    const ghostex = chain.findIndex((item) => !SHELL.test(item.name));
-    if (ghostex >= 0) ghostexPids = chain.slice(0, ghostex + 1).map((item) => item.pid);
+    const captain = chain.findIndex((item) => !SHELL.test(item.name));
+    if (captain >= 0) captainPids = chain.slice(0, captain + 1).map((item) => item.pid);
   } catch (error) {
-    console.error(`Could not find Ghostex's process, watching only the parent: ${error.message}`);
+    console.error(`Could not find Captain's process, watching only the parent: ${error.message}`);
   }
 }
 
@@ -1937,7 +1937,7 @@ createServer((request, response) => {
     return;
   }
   // gxserver's copy of a tap on an extension action, signed with this extension's own token.
-  if (request.method === "POST" && request.url === "/ghostex/panel-action") {
+  if (request.method === "POST" && request.url === "/captain/panel-action") {
     if (request.headers.authorization !== `Bearer ${token}`) {
       response.writeHead(401).end();
       return;
@@ -1960,7 +1960,7 @@ createServer((request, response) => {
   }
   response.writeHead(404).end();
 }).listen(port, "127.0.0.1", () => {
-  ghostexFound = watchGhostex();
+  captainFound = watchCaptain();
   render();
   run("jobs");
   run("status");

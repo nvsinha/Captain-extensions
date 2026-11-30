@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workbench: this week</title>
 <style>
-  /* Drawn in the block Ghostex gives it (Focus tab, and the side panel): quiet ink on the sidebar's own dark. */
+  /* Drawn in the block Captain gives it (Focus tab, and the side panel): quiet ink on the sidebar's own dark. */
   :root { color-scheme: dark; --ink: #b4b8c0; --muted: #7c828c; --bar: #6f7680; --today: #c9cdd4; --bg: #141414; }
   @media (prefers-color-scheme: light) {
     :root { color-scheme: light; --ink: #262626; --muted: #6b7280; --bar: #a3a8b0; --today: #4b5058; --bg: #f2f2f2; }
@@ -29,8 +29,8 @@
 </main>
 <script>
   // A Workbench web block: the sessions this computer had active on each of the last 7 days, read
-  // through the extension bridge (ghostex.sessions(), with the sessions.read permission) and drawn
-  // again whenever they change (ghostex.on('sessions')).
+  // through the extension bridge (captain.sessions(), with the sessions.read permission) and drawn
+  // again whenever they change (captain.on('sessions')).
   const bars = document.getElementById('bars');
   const total = document.getElementById('total');
   const DAY = 24 * 60 * 60 * 1000;
@@ -84,16 +84,16 @@
   let pending = null;
   async function refresh() {
     try {
-      draw(await window.ghostex.sessions());
+      draw(await window.captain.sessions());
     } catch (error) {
-      note(error?.code === 'forbidden' ? 'Allow "See your sessions" in Settings > Extensions.' : 'Ghostex is busy. Trying again soon.');
+      note(error?.code === 'forbidden' ? 'Allow "See your sessions" in Settings > Extensions.' : 'Captain is busy. Trying again soon.');
     }
   }
 
   function start() {
     refresh();
     // Sessions change many times a minute while agents work; redraw at most every few seconds.
-    window.ghostex.on('sessions', () => {
+    window.captain.on('sessions', () => {
       pending ??= setTimeout(() => {
         pending = null;
         refresh();
@@ -101,9 +101,9 @@
     });
   }
 
-  // Ghostex adds `window.ghostex` once the page has loaded and says so with `ghostexready`.
-  if (window.ghostex) start();
-  else window.addEventListener('ghostexready', start, { once: true });
+  // Captain adds `window.captain` once the page has loaded and says so with `captainready`.
+  if (window.captain) start();
+  else window.addEventListener('captainready', start, { once: true });
 </script>
 </body>
 </html>

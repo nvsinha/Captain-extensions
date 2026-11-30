@@ -1,19 +1,19 @@
 # Sidebar Extension
 
-This template puts native content in the Ghostex sidebar: its own sidebar mode (a
+This template puts native content in the Captain sidebar: its own sidebar mode (a
 top-row button that swaps the whole list, like Bots) and a Today section above
-your projects. Ghostex draws the panel with its own rows, menus and tooltips, so
-it looks like Ghostex in both themes. Needs Ghostex 11.8 or newer.
+your projects. Captain draws the panel with its own rows, menus and tooltips, so
+it looks like Captain in both themes. Needs Captain 11.8 or newer.
 
 ## How it works
 
 - `panel.json` is the first panel document
-  (`schemas/ghostex-sidebar-panel.schema.json`). The v1 blocks are rows,
+  (`schemas/captain-sidebar-panel.schema.json`). The v1 blocks are rows,
   checklist, map, progress, text, buttons and empty.
-- An editable checklist needs no code: Ghostex applies the user's ticks, adds,
+- An editable checklist needs no code: Captain applies the user's ticks, adds,
   renames and deletes itself, saves them, and tells the extension.
-- The optional server (`src/server.mjs`) runs while the extension is on. Ghostex
-  gives it `GHOSTEX_API_URL` and `GHOSTEX_API_TOKEN`, which reach the extension
+- The optional server (`src/server.mjs`) runs while the extension is on. Captain
+  gives it `CAPTAIN_API_URL` and `CAPTAIN_API_TOKEN`, which reach the extension
   API for this extension only:
 
   | Call | Does |
@@ -25,13 +25,13 @@ it looks like Ghostex in both themes. Needs Ghostex 11.8 or newer.
   | `GET /api/ext/v1/sessions?project=` | Your sessions and what they are doing (needs `sessions.read`) |
   | `GET /api/ext/v1/events` | Server-sent events: `panelChanged`, `checklistEdited`, `panelAction`, `projectsChanged`, `sessionsChanged` |
 
-  A tap on an `extension` action also arrives as `POST /ghostex/panel-action`
+  A tap on an `extension` action also arrives as `POST /captain/panel-action`
   on your server, with the event as the body and your own token as
   `Authorization: Bearer …`, so you can handle taps without following events.
 
   Add `surface=sidePanel` (and `session=<projectId>:<sessionId>` for a
   per-session side panel) to the panel calls for a side panel view.
-- From a shell inside the server's process, `ghostex extensions panel
+- From a shell inside the server's process, `captain extensions panel
   get|set|patch|events <id>` wraps the same calls. Only the extension's own
   process changes its panel; agents and scripts can read it and follow its
   events.
@@ -60,9 +60,9 @@ The server process itself is unsandboxed and is disclosed during installation.
 ## Agent skill
 
 `skill` in the manifest points at a folder with a `SKILL.md` (here `skill/`),
-named after the extension. When someone installs the extension, Ghostex 11.8 and
+named after the extension. When someone installs the extension, Captain 11.8 and
 newer ask whether to install that skill for their coding agents too; it goes
-where Ghostex's own skills go, an update refreshes it, and uninstalling the
-extension removes it. Ghostex never replaces a skill of the same name that the
+where Captain's own skills go, an update refreshes it, and uninstalling the
+extension removes it. Captain never replaces a skill of the same name that the
 user already has, so pick a name that is yours. Delete `skill` from the manifest
 if your extension has no skill.

@@ -1,10 +1,10 @@
 {
-  "$schema": "../../schemas/ghostex-extension.schema.json",
+  "$schema": "../../schemas/captain-extension.schema.json",
   "name": "tower",
   "title": "Tower",
-  "description": "Open the Tower planning app (tower.wecourts.com) in a Ghostex view.",
+  "description": "Open the Tower planning app (tower.wecourts.com) in a Captain view.",
   "version": "0.1.0",
-  "author": "Mohamad Yahia",
+  "author": "Nishant Sinha",
   "icon": "icon.svg",
   "categories": ["Productivity"],
   "placements": ["view"],

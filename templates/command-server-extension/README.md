@@ -1,7 +1,7 @@
 # Command Server Extension
 
 This template starts a dependency-free Node HTTP server on the loopback port
-allocated by Ghostex. Ghostex substitutes `{port}`, starts the command on first
+allocated by Captain. Captain substitutes `{port}`, starts the command on first
 open, polls `/` for readiness, and owns process shutdown.
 
 ## Start a new extension
@@ -16,8 +16,8 @@ open, polls `/` for readiness, and owns process shutdown.
 
 Use `{projectPath}`, `{projectName}`, `{sessionId}`, `{worktree}`, and
 `{worktreeBranch}` in `server.command` or `server.cwd` when project context is
-needed. The spawned process also receives Ghostex context and scoped API values
-through `GHOSTEX_*` environment variables.
+needed. The spawned process also receives Captain context and scoped API values
+through `CAPTAIN_*` environment variables.
 
 If the extension downloads a required server binary at install time, add
 `server.install` entries with an immutable URL and SHA-256 for every supported

@@ -1,6 +1,6 @@
-# Contributing to Ghostex Extensions
+# Contributing to Captain Extensions
 
-Every merged extension is code Ghostex users may run on their machines. The
+Every merged extension is code Captain users may run on their machines. The
 reviewed source, committed distribution, manifest, and downloaded binaries must
 therefore describe one stable, auditable artifact.
 
@@ -35,10 +35,10 @@ updates shared repository tooling.
 
 Command-server extensions are unsandboxed processes. Declare every capability
 they need, explain why each permission is necessary, and treat source review as
-the primary security boundary. Bridge permissions are enforced by Ghostex; the
+the primary security boundary. Bridge permissions are enforced by Captain; the
 review still covers everything a spawned process can do directly.
 
-URL extensions declare `server.url` and ship no code of their own; Ghostex loads
+URL extensions declare `server.url` and ship no code of their own; Captain loads
 that fixed remote page in the view. The URL must be absolute and use `https`
 unless its host is loopback, and `url` may not be combined with `cwd`,
 `readiness`, or `install`. Review covers the destination site itself, since
@@ -69,21 +69,21 @@ These rules are mandatory for every extension:
 
 ## Extension contents
 
-- `ghostex-extension.json`: canonical metadata, placements or terminal kind,
+- `captain-extension.json`: canonical metadata, placements or terminal kind,
   runtime declaration, preferences, and least-privilege permissions.
 - `icon.svg`: a legible, author-provided SVG suitable for titlebar display.
 - `README.md`: user-facing purpose, setup, preferences, and permission reasons.
 - `CHANGELOG.md`: versioned user-visible changes with merge-date placeholders.
 - `metadata/`: store screenshots and related presentation assets.
 - `src/`: complete reviewed source.
-- `dist/`: self-contained, reproducibly generated code Ghostex runs.
+- `dist/`: self-contained, reproducibly generated code Captain runs.
 
 Copy only the template you need; do not submit template placeholders unchanged.
 
 ## Community themes
 
 Themes are shared through an issue, not a pull request: use **Submit to Community
-themes…** in Ghostex (Settings > Themes > Your themes) or the
+themes…** in Captain (Settings > Themes > Your themes) or the
 [Community theme issue form](../../issues/new?template=community-theme.yml). See
 "Community themes" in the README for the folder a maintainer makes from it.
 

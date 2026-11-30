@@ -165,7 +165,7 @@ function verifyExtension(extensionDir) {
     throw new Error(`${relative(repositoryRoot, extensionDir)} must commit dist/`);
   }
 
-  const temporaryRoot = mkdtempSync(join(tmpdir(), 'ghostex-extension-dist-'));
+  const temporaryRoot = mkdtempSync(join(tmpdir(), 'captain-extension-dist-'));
   const temporaryExtension = join(temporaryRoot, basename(extensionDir));
   try {
     copyExtension(extensionDir, temporaryExtension);

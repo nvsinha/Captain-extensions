@@ -1,5 +1,5 @@
 {
-  "$schema": "../../schemas/ghostex-sidebar-panel.schema.json",
+  "$schema": "../../schemas/captain-sidebar-panel.schema.json",
   "schema": 1,
   "title": "Cozy Studio",
   "tabs": [

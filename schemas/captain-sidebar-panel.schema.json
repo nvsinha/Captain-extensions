@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/maddada/Ghostex-extensions/schemas/ghostex-sidebar-panel.schema.json",
-  "title": "Ghostex sidebar panel",
-  "description": "What a sidebar extension's mode, sections or side panel shows. Ghostex draws it with its own rows, menus and tooltips; a panel can't pick colours or fonts. Ghostex checks the same rules when an extension writes it (PUT/PATCH /api/ext/v1/panel). Limits: 64 KiB of JSON, 64 blocks, 8 tabs, 200 items a block, labels up to 200 characters, text up to 4000.",
+  "$id": "https://github.com/nvsinha/Captain-extensions/schemas/captain-sidebar-panel.schema.json",
+  "title": "Captain sidebar panel",
+  "description": "What a sidebar extension's mode, sections or side panel shows. Captain draws it with its own rows, menus and tooltips; a panel can't pick colours or fonts. Captain checks the same rules when an extension writes it (PUT/PATCH /api/ext/v1/panel). Limits: 64 KiB of JSON, 64 blocks, 8 tabs, 200 items a block, labels up to 200 characters, text up to 4000.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -230,7 +230,7 @@
       }
     },
     "row": {
-      "description": "With project or session, Ghostex fills in the name, live status dot, hover card and menu itself, and a click opens it.",
+      "description": "With project or session, Captain fills in the name, live status dot, hover card and menu itself, and a click opens it.",
       "type": "object",
       "additionalProperties": false,
       "anyOf": [
@@ -319,7 +319,7 @@
             "empty",
             "web"
           ],
-          "description": "The blocks. web (a small page of the extension's own) needs Ghostex 11.8 or newer; the desktop shows it and the phone shows an Open on computer row."
+          "description": "The blocks. web (a small page of the extension's own) needs Captain 11.8 or newer; the desktop shows it and the phone shows an Open on computer row."
         },
         "tab": {
           "$ref": "#/$defs/ident",
@@ -330,13 +330,13 @@
         },
         "folded": {
           "type": "boolean",
-          "description": "The block folds under its heading: true starts folded, false starts open (Ghostex 11.8 and newer). Needs a title."
+          "description": "The block folds under its heading: true starts folded, false starts open (Captain 11.8 and newer). Needs a title."
         },
         "show": {
           "type": "integer",
           "minimum": 1,
           "maximum": 200,
-          "description": "A rows or checklist block shows its first items and folds the rest behind \"N more\" (Ghostex 11.8 and newer)."
+          "description": "A rows or checklist block shows its first items and folds the rest behind \"N more\" (Captain 11.8 and newer)."
         }
       },
       "allOf": [
@@ -378,7 +378,7 @@
             "properties": {
               "editable": {
                 "type": "boolean",
-                "description": "The user may tick, add, rename and delete items; Ghostex applies the edits and tells the extension."
+                "description": "The user may tick, add, rename and delete items; Captain applies the edits and tells the extension."
               },
               "items": {
                 "type": "array",
@@ -524,7 +524,7 @@
               },
               "editable": {
                 "type": "boolean",
-                "description": "The user may rewrite the text in place (Ghostex 11.8 and newer); Ghostex applies the edit and sends the extension a textEdited event."
+                "description": "The user may rewrite the text in place (Captain 11.8 and newer); Captain applies the edit and sends the extension a textEdited event."
               }
             }
           }
@@ -619,7 +619,7 @@
               "path": {
                 "type": "string",
                 "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$)).+\\.html?$",
-                "description": "An .html file in the extension's folder, loaded from Ghostex's own address with the extension bridge (ghostex.sidebar, ghostex.projects(), ghostex.sessions(), ghostex.on())."
+                "description": "An .html file in the extension's folder, loaded from Captain's own address with the extension bridge (captain.sidebar, captain.projects(), captain.sessions(), captain.on())."
               },
               "height": {
                 "type": "integer",

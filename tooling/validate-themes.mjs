@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-// Validates community themes: themes/<id>/ghostex-theme.json, its settings file and its pictures.
+// Validates community themes: themes/<id>/captain-theme.json, its settings file and its pictures.
 // No third-party dependencies. With no arguments it checks every theme under themes/.
 
 import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
@@ -11,7 +11,7 @@ import { validateThemeSettings } from './theme-settings.mjs';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const themesRoot = join(repositoryRoot, 'themes');
-export const THEME_MANIFEST = 'ghostex-theme.json';
+export const THEME_MANIFEST = 'captain-theme.json';
 
 // Picture limits, the same ones gxserver holds a catalog to (server/src/theme/community_fetch.rs):
 // a card picture up to 128 KB, 1280 pixels a side and 1 megapixel (1280 by 720 fits); an artwork
@@ -246,7 +246,7 @@ export function themeDirectories() {
 
 /**
  * What only shows across themes: too many of them, two with one title, or a title that is another
- * theme's id (Ghostex applies by id, and the command line also takes a title, so the two must
+ * theme's id (Captain applies by id, and the command line also takes a title, so the two must
  * never be confused). `themes` are `{ id, title }`.
  */
 export function crossThemeErrors(themes) {

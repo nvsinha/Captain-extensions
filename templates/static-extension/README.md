@@ -1,6 +1,6 @@
 # Static Extension
 
-This template is a dependency-free popup served directly by Ghostex. It has no
+This template is a dependency-free popup served directly by Captain. It has no
 background process and requests no host capabilities.
 
 ## Start a new extension
@@ -11,7 +11,7 @@ background process and requests no host capabilities.
 3. Replace `icon.svg`, then edit `src/index.html`.
 4. Reproduce `dist/` with `cp src/index.html dist/index.html`.
 5. Document every preference and permission, then run
-   `node tooling/validate.mjs extensions/<your-kebab-case-id>/ghostex-extension.json`
+   `node tooling/validate.mjs extensions/<your-kebab-case-id>/captain-extension.json`
    from the repository root.
 
 The page must remain self-contained. Bundle scripts, styles, and WebAssembly

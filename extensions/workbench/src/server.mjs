@@ -1,11 +1,11 @@
-// Workbench's server. Ghostex starts it while Workbench is on and gives it GHOSTEX_API_URL and
-// GHOSTEX_API_TOKEN, which reach the extension API (/api/ext/v1) for Workbench only.
+// Workbench's server. Captain starts it while Workbench is on and gives it CAPTAIN_API_URL and
+// CAPTAIN_API_TOKEN, which reach the extension API (/api/ext/v1) for Workbench only.
 //
 // - The map: this computer's projects, grouped by the folder they sit in (~/dev/products/app is
-//   in "Products"). Ghostex fills in each project's name and live status, and a click opens it.
-// - Today: an editable checklist. Ghostex applies the user's ticks, adds, renames and deletes
+//   in "Products"). Captain fills in each project's name and live status, and a click opens it.
+// - Today: an editable checklist. Captain applies the user's ticks, adds, renames and deletes
 //   itself; this server only counts what is done for the progress bar.
-// - Refresh: an extension action. Ghostex posts it to /ghostex/panel-action on this server (and
+// - Refresh: an extension action. Captain posts it to /captain/panel-action on this server (and
 //   to the event stream); either is enough, this server uses the post.
 import { createServer } from "node:http";
 import { homedir } from "node:os";
@@ -13,10 +13,10 @@ import { basename, dirname } from "node:path";
 
 const port = Number.parseInt(process.argv[2] ?? "", 10);
 if (!Number.isInteger(port) || port < 1) {
-  throw new Error("Ghostex must supply a valid {port} argument");
+  throw new Error("Captain must supply a valid {port} argument");
 }
-const api = `${process.env.GHOSTEX_API_URL}/api/ext/v1`;
-const token = process.env.GHOSTEX_API_TOKEN;
+const api = `${process.env.CAPTAIN_API_URL}/api/ext/v1`;
+const token = process.env.CAPTAIN_API_TOKEN;
 const headers = { authorization: `Bearer ${token}`, "content-type": "application/json" };
 
 async function call(method, route, body) {
@@ -58,7 +58,7 @@ async function showProjects() {
   const { projects } = await call("GET", "projects");
   const blocks = projects.length
     ? [mapBlock(projects)]
-    : [{ id: "projects", type: "empty", tab: "map", title: "No projects yet", subtitle: "Add a project in Ghostex and it shows here.", icon: "folder" }];
+    : [{ id: "projects", type: "empty", tab: "map", title: "No projects yet", subtitle: "Add a project in Captain and it shows here.", icon: "folder" }];
   await call("PATCH", "panel", { blocks });
   await call("PATCH", "panel?surface=sidePanel", { blocks });
 }
@@ -109,7 +109,7 @@ createServer((request, response) => {
     return;
   }
   // gxserver's copy of a tap on an extension action, signed with this extension's own token.
-  if (request.method === "POST" && request.url === "/ghostex/panel-action") {
+  if (request.method === "POST" && request.url === "/captain/panel-action") {
     if (request.headers.authorization !== `Bearer ${token}`) {
       response.writeHead(401).end();
       return;

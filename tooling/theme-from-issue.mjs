@@ -5,7 +5,7 @@
 //   node tooling/theme-from-issue.mjs <issue number>          (reads the issue with `gh`)
 //   node tooling/theme-from-issue.mjs --body <file> [--id <id>]
 //
-// Writes themes/<id>/ghostex-theme.json and theme.json from the issue's fields. The theme's
+// Writes themes/<id>/captain-theme.json and theme.json from the issue's fields. The theme's
 // picture is ours to make: add themes/<id>/preview.webp (and art.webp when the theme has its own
 // artwork, then name it as "artwork" in the manifest), put the id in themes/order.json, and run
 // `node tooling/validate-themes.mjs`. The submitter's screenshot is only for the review.
@@ -91,7 +91,7 @@ if (existsSync(themeDir)) fail(`themes/${id} already exists; pass --id for anoth
 
 mkdirSync(themeDir, { recursive: true });
 const manifest = {
-  $schema: '../../schemas/ghostex-theme.schema.json',
+  $schema: '../../schemas/captain-theme.schema.json',
   name: id,
   kind: 'theme',
   title,
@@ -101,10 +101,10 @@ const manifest = {
   categories: ['themes'],
   theme: { mode, settings: 'theme.json', preview: 'preview.webp' },
 };
-writeFileSync(join(themeDir, 'ghostex-theme.json'), `${JSON.stringify(manifest, null, 2)}\n`);
+writeFileSync(join(themeDir, 'captain-theme.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 writeFileSync(join(themeDir, 'theme.json'), `${JSON.stringify(settings, null, 2)}\n`);
 
-console.log(`Wrote themes/${id}/ghostex-theme.json and theme.json (${Object.keys(settings).length} settings, ${mode}).`);
+console.log(`Wrote themes/${id}/captain-theme.json and theme.json (${Object.keys(settings).length} settings, ${mode}).`);
 console.log('Left to do:');
 console.log(`  1. Add themes/${id}/preview.webp, the picture on the theme's card (ours to make).`);
 if ((answers['Artwork (only if your theme has its own picture behind the window)'] ?? '') !== '') {

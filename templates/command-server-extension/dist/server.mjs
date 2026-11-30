@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 
 const port = Number.parseInt(process.argv[2] ?? "", 10);
 if (!Number.isInteger(port) || port < 1) {
-  throw new Error("Ghostex must supply a valid {port} argument");
+  throw new Error("Captain must supply a valid {port} argument");
 }
 
 const page = `<!doctype html>
@@ -21,7 +21,7 @@ const page = `<!doctype html>
   <body>
     <main>
       <h1>Command Server Extension</h1>
-      <p>This page comes from a process managed by Ghostex.</p>
+      <p>This page comes from a process managed by Captain.</p>
     </main>
   </body>
 </html>`;

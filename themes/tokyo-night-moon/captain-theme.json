@@ -1,9 +1,9 @@
 {
-  "$schema": "../../schemas/ghostex-theme.schema.json",
-  "name": "tokyo-night-storm",
+  "$schema": "../../schemas/captain-theme.schema.json",
+  "name": "tokyo-night-moon",
   "kind": "theme",
-  "title": "Tokyo Night Storm",
-  "description": "Tokyo Night on a slightly lighter slate blue, with a matching terminal palette.",
+  "title": "Tokyo Night Moon",
+  "description": "Tokyo Night with a softer, moonlit palette, with a matching terminal palette.",
   "author": "Cagatay Ünlü",
   "version": "1.0.0",
   "categories": [

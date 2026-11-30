@@ -13,9 +13,9 @@ import { crossThemeErrors, themeDirectories, validateThemeFolder } from './valid
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const extensionsRoot = join(repositoryRoot, 'extensions');
 const outputRoot = join(repositoryRoot, 'dist-store');
-// Where each extension's folder is browsed on GitHub: its catalog entry's `sourceUrl`, which Ghostex
-// 11.8 and newer link from the extension's card with the GitHub mark (older Ghostex ignores it).
-const sourceBaseUrl = 'https://github.com/maddada/Ghostex-extensions/tree/main';
+// Where each extension's folder is browsed on GitHub: its catalog entry's `sourceUrl`, which Captain
+// 11.8 and newer link from the extension's card with the GitHub mark (older Captain ignores it).
+const sourceBaseUrl = 'https://github.com/nvsinha/Captain-extensions/tree/main';
 const screenshotExtensions = new Set(['.gif', '.jpeg', '.jpg', '.png', '.svg', '.webp']);
 const ignoredEntryNames = new Set(['.DS_Store', '.git', 'node_modules']);
 const utf8Flag = 0x0800;
@@ -173,7 +173,7 @@ function screenshotPaths(extensionDir, logicalDir = extensionDir) {
 
 function catalogEntry(extensionDir, mergeDate, logicalDir = extensionDir) {
   const id = basename(extensionDir);
-  const manifestPath = readRequiredFile(extensionDir, 'ghostex-extension.json');
+  const manifestPath = readRequiredFile(extensionDir, 'captain-extension.json');
   const readmePath = readRequiredFile(extensionDir, 'README.md');
   const changelogPath = readRequiredFile(extensionDir, 'CHANGELOG.md');
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
@@ -224,7 +224,7 @@ function catalogEntry(extensionDir, mergeDate, logicalDir = extensionDir) {
 }
 
 // An extension that draws nothing in the sidebar (kind "sidebar" without sidebar or sidePanel, like
-// Work items 0.3.1) fails validation in Ghostex 11.8.0 to 11.11.0, and those read a catalog in one
+// Work items 0.3.1) fails validation in Captain 11.8.0 to 11.11.0, and those read a catalog in one
 // piece, so one such entry would make them drop the whole catalog and fall back to catalog.json.
 export function drawsNothing(entry) {
   return entry.kind === 'sidebar' && entry.sidebar === undefined && entry.sidePanel === undefined;
@@ -237,12 +237,12 @@ function pinnedV2Entry(entry, mergeDate) {
   const pins = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'v2-pins.json'), 'utf8')).pins ?? {};
   if (!(entry.name in pins)) {
     throw new Error(
-      `${entry.name} draws nothing in the sidebar, so Ghostex 11.8.0 to 11.11.0 cannot read it: pin the commit of its last readable version in tooling/v2-pins.json (or null to leave it out of catalog-v2.json).`
+      `${entry.name} draws nothing in the sidebar, so Captain 11.8.0 to 11.11.0 cannot read it: pin the commit of its last readable version in tooling/v2-pins.json (or null to leave it out of catalog-v2.json).`
     );
   }
   const ref = pins[entry.name];
   if (ref === null) return null;
-  const folder = join(tmpdir(), `ghostex-v2-pin-${entry.name}-${process.pid}`);
+  const folder = join(tmpdir(), `captain-v2-pin-${entry.name}-${process.pid}`);
   rmSync(folder, { force: true, recursive: true });
   mkdirSync(folder, { recursive: true });
   try {
@@ -257,7 +257,7 @@ function pinnedV2Entry(entry, mergeDate) {
     if (unpack.status !== 0) throw new Error(`Could not unpack ${ref}: ${String(unpack.stderr).trim()}`);
     const pinned = catalogEntry(join(folder, 'extensions', entry.name), mergeDate, join(extensionsRoot, entry.name));
     if (pinned.name !== entry.name || drawsNothing(pinned) || pinned.version === entry.version) {
-      throw new Error(`${entry.name} at ${ref} (${pinned.version}) is not an older version Ghostex 11.8.0 to 11.11.0 can read.`);
+      throw new Error(`${entry.name} at ${ref} (${pinned.version}) is not an older version Captain 11.8.0 to 11.11.0 can read.`);
     }
     return pinned;
   } finally {
@@ -266,7 +266,7 @@ function pinnedV2Entry(entry, mergeDate) {
 }
 
 // One community theme's catalog entry: its manifest, its settings written in (they are small), and
-// its pictures as files of the store release, each with the SHA-256 and size Ghostex checks before
+// its pictures as files of the store release, each with the SHA-256 and size Captain checks before
 // it shows or keeps one.
 function themeCatalogEntry(themeDir) {
   const { errors, manifest, settings, previewPath, artworkPath } = validateThemeFolder(themeDir);
@@ -292,8 +292,8 @@ function themeCatalogEntry(themeDir) {
 }
 
 // catalog-themes.json: the community themes (themes/<id>/), a catalog of its own so the extension
-// stores of every Ghostex, which read only the catalogs above, never see an entry of kind "theme".
-// Ghostex reads it for Settings > Themes > Community themes.
+// stores of every Captain, which read only the catalogs above, never see an entry of kind "theme".
+// Captain reads it for Settings > Themes > Community themes.
 function buildThemesCatalog(mergeDate) {
   const themes = themeDirectories().map(themeCatalogEntry);
   // themes/order.json lists the ids in the order the page shows them; a theme it does not name
@@ -321,7 +321,7 @@ export function buildCatalog() {
   const mergeDate = resolveMergeDate();
   rmSync(outputRoot, { force: true, recursive: true });
   mkdirSync(outputRoot, { recursive: true });
-  // Three catalogs go to the rolling store release, for what each Ghostex can read:
+  // Three catalogs go to the rolling store release, for what each Captain can read:
   // - catalog.json, for 11.7 and older, which read it in one piece and reject all of it when one
   //   entry has a kind they don't know: no sidebar extensions.
   // - catalog-v2.json, for 11.8.0 to 11.11.0: sidebar extensions, but an extension that draws

@@ -1,12 +1,12 @@
 # System Monitor
 
-Open [btop](https://github.com/aristocratos/btop) in a Ghostex terminal to
+Open [btop](https://github.com/aristocratos/btop) in a Captain terminal to
 inspect CPU, memory, disk, network, and process activity without leaving your
 workspace.
 
 ## Requirements
 
-Install `btop` and make sure it is available on your `PATH`. Ghostex checks for
+Install `btop` and make sure it is available on your `PATH`. Captain checks for
 the executable before opening the terminal and reports when it is missing.
 
 Choose in the extension settings whether System Monitor opens in a split to the

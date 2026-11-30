@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/maddada/Ghostex-extensions/blob/main/schemas/ghostex-theme.schema.json",
-  "title": "Ghostex community theme",
-  "description": "themes/<id>/ghostex-theme.json: one community theme for Settings > Themes > Community themes. The settings file it names is checked by tooling/theme-settings.mjs.",
+  "$id": "https://github.com/nvsinha/Captain-extensions/blob/main/schemas/captain-theme.schema.json",
+  "title": "Captain community theme",
+  "description": "themes/<id>/captain-theme.json: one community theme for Settings > Themes > Community themes. The settings file it names is checked by tooling/theme-settings.mjs.",
   "type": "object",
   "additionalProperties": false,
   "required": ["name", "kind", "title", "description", "author", "version", "categories", "theme"],
@@ -32,7 +32,7 @@
       "required": ["mode", "settings", "preview"],
       "properties": {
         "mode": { "description": "The appearance the theme is for. A dark theme sets dark mode only, a light theme light mode only.", "enum": ["dark", "light"] },
-        "settings": { "description": "The theme's settings file in this folder: { \"key\": \"value\" }, each as `ghostex theme set key=value` takes it.", "type": "string" },
+        "settings": { "description": "The theme's settings file in this folder: { \"key\": \"value\" }, each as `captain theme set key=value` takes it.", "type": "string" },
         "preview": { "description": "The picture on the card: a WebP, PNG or JPEG in this folder, whose name ends in .webp, .png, .jpg or .jpeg: 128 KB or smaller, at most 1280 pixels a side and 1 megapixel.", "type": "string" },
         "artwork": { "description": "The picture behind the window, when the theme has its own: a WebP, PNG or JPEG in this folder, whose name ends in .webp, .png, .jpg or .jpeg: 2 MB or smaller, at most 4096 pixels a side and 12 megapixels.", "type": "string" }
       }

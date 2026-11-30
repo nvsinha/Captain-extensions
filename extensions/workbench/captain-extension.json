@@ -1,10 +1,10 @@
 {
-  "$schema": "../../schemas/ghostex-extension.schema.json",
+  "$schema": "../../schemas/captain-extension.schema.json",
   "name": "workbench",
   "title": "Workbench",
   "description": "Your projects as a map, and a Today list, in the sidebar.",
   "version": "0.2.0",
-  "author": "Ghostex",
+  "author": "Captain",
   "icon": "icon.svg",
   "categories": ["Productivity"],
   "kind": "sidebar",

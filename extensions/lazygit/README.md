@@ -1,12 +1,12 @@
 # Lazygit
 
-Open [Lazygit](https://github.com/jesseduffield/lazygit) for the active Ghostex
+Open [Lazygit](https://github.com/jesseduffield/lazygit) for the active Captain
 project. The terminal starts in the project's path, including the selected
 worktree, so Lazygit opens the repository you are currently working in.
 
 ## Requirements
 
-Install `lazygit` and make sure it is available on your `PATH`. Ghostex checks
+Install `lazygit` and make sure it is available on your `PATH`. Captain checks
 for the executable before opening the terminal and reports when it is missing.
 
 Choose in the extension settings whether Lazygit opens in a split to the right

@@ -1,8 +1,8 @@
 {
-  "$schema": "../../schemas/ghostex-extension.schema.json",
+  "$schema": "../../schemas/captain-extension.schema.json",
   "name": "sidebar-extension",
   "title": "Sidebar Extension",
-  "description": "A minimal Ghostex sidebar panel: your projects and a Today list, drawn by Ghostex.",
+  "description": "A minimal Captain sidebar panel: your projects and a Today list, drawn by Captain.",
   "version": "0.1.0",
   "author": "Your Name",
   "icon": "icon.svg",

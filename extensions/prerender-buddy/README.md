@@ -1,11 +1,11 @@
 # Prerender Buddy
 
 Open your [Prerender Buddy](https://prerenderbuddy.com/) workspace as a full
-Ghostex view beside your agent. Review what AI answers say about your brand,
+Captain view beside your agent. Review what AI answers say about your brand,
 check what crawlers can read, and prepare articles from relevant findings while
 you work on your website.
 
-This extension uses Ghostex's supported URL-view format. It opens the hosted
+This extension uses Captain's supported URL-view format. It opens the hosted
 PB application directly at <https://app.prerenderbuddy.com/>. It ships no local
 runtime code and starts no background process.
 
@@ -27,7 +27,7 @@ or citation.
 
 ## Setup
 
-1. Install **Prerender Buddy** from Ghostex's extension store.
+1. Install **Prerender Buddy** from Captain's extension store.
 2. Open it from the extensions menu. You can pin its icon for quicker access.
 3. Sign in with your normal Prerender Buddy account. If you are new to PB,
    create an account from the sign-in screen.
@@ -38,7 +38,7 @@ No Developer API key is required for this web view. Your existing subscription,
 feature permissions, and workspace allowances apply; installing the extension
 does not purchase a plan or start article generation.
 
-You may need to sign in in Ghostex even if you are already signed in in your
+You may need to sign in in Captain even if you are already signed in in your
 external browser. Authentication uses PB's normal hosted sign-in flow. Sign out
 through the account menu inside PB when needed. Removing the extension does not
 delete your PB account or workspace.
@@ -54,7 +54,7 @@ permissions, and plan requirements are separate from this web view.
 ## Preferences
 
 There are no extension-specific preferences. Manage websites, tracking,
-monitoring, theme, and publishing inside the PB application. Widen the Ghostex
+monitoring, theme, and publishing inside the PB application. Widen the Captain
 view when working with larger result tables.
 
 ## Permissions and data
@@ -64,7 +64,7 @@ view when working with larger result tables.
 
 The extension does not request `exec`, `cli`, `ssh`, or `clipboard` permissions.
 It does not read local project files, run terminal commands, or receive agent
-conversations or project context through Ghostex's extension bridge.
+conversations or project context through Captain's extension bridge.
 
 Sign-in and workspace actions are handled by the hosted PB application and its
 normal service providers, rather than a local extension server. PB's
@@ -97,7 +97,7 @@ node tooling/validate.mjs
 node tooling/build-catalog.mjs
 ```
 
-For a native smoke test, open the extension in Ghostex, verify sign-in and
+For a native smoke test, open the extension in Captain, verify sign-in and
 navigation in the full view, then close and reopen it. Check both PB themes and
 narrower view widths. The extension declares only the `view` placement.
 

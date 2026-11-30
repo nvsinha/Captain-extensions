@@ -1,6 +1,6 @@
-// Checks a sidebar panel document (schemas/ghostex-sidebar-panel.schema.json) the way Ghostex
+// Checks a sidebar panel document (schemas/captain-sidebar-panel.schema.json) the way Captain
 // checks it when an extension writes it (gxserver's server/src/extensions/panel.rs). Keep the two
-// in step: a panel that passes here must not be refused by Ghostex.
+// in step: a panel that passes here must not be refused by Captain.
 
 const SCHEMA = 1;
 const DOCUMENT_MAX_BYTES = 64 * 1024;
@@ -43,7 +43,7 @@ const KEYS = {
 const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 
 /**
- * The problems with a panel document, or [] when Ghostex will take it. `permissions` is the set
+ * The problems with a panel document, or [] when Captain will take it. `permissions` is the set
  * its actions may need (the extension's declared permissions when checking its files).
  */
 export function validatePanelDocument(document, { permissions = new Set() } = {}) {
@@ -207,8 +207,8 @@ export function validatePanelDocument(document, { permissions = new Set() } = {}
     blockIds.add(block.id);
     if (block.tab !== undefined && !tabIds.has(block.tab)) fail(`${at}/tab names a tab the panel doesn't have`);
     label(block.title, `${at}/title`, true);
-    // Ghostex 11.8 and newer fold a block under its heading (`folded`) and show a list's first
-    // items with the rest behind "N more" (`show`); older Ghostex shows the block whole.
+    // Captain 11.8 and newer fold a block under its heading (`folded`) and show a list's first
+    // items with the rest behind "N more" (`show`); older Captain shows the block whole.
     if (block.folded !== undefined) {
       if (typeof block.folded !== "boolean") fail(`${at}/folded must be true or false`);
       if (block.title === undefined) fail(`${at} folds, so it needs a title`);
@@ -300,7 +300,7 @@ export function validatePanelDocument(document, { permissions = new Set() } = {}
         icon(block.icon, `${at}/icon`);
         if (block.action !== undefined) action(block.action, `${at}/action`);
         break;
-      // A small page of the extension's own (Ghostex 11.8 and newer): the desktop shows it, the
+      // A small page of the extension's own (Captain 11.8 and newer): the desktop shows it, the
       // phone shows an Open on computer row.
       case "web":
         if (typeof block.path !== "string" || !/\.html?$/i.test(block.path)) {

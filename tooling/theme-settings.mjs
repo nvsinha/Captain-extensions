@@ -1,15 +1,15 @@
 // The look settings a community theme may carry, and how each value must read.
 //
-// Ghostex checks the same list again before it shows or applies a theme (gxserver,
+// Captain checks the same list again before it shows or applies a theme (gxserver,
 // server/src/theme/community_rules.rs), and leaves out any theme it cannot read, so this file and
 // that one change together. A theme is colours and a few look choices: nothing here can name a
 // file, a font, a size or anything outside Settings > Themes.
 
 import { readFileSync } from 'node:fs';
 
-// What only Ghostex knows: its terminal palette names, its own artworks and each number's range
-// and step (tooling/ghostex-values.json, refreshed by tooling/update-ghostex-values.mjs).
-const GHOSTEX_VALUES = JSON.parse(readFileSync(new URL('./ghostex-values.json', import.meta.url), 'utf8'));
+// What only Captain knows: its terminal palette names, its own artworks and each number's range
+// and step (tooling/captain-values.json, refreshed by tooling/update-captain-values.mjs).
+const CAPTAIN_VALUES = JSON.parse(readFileSync(new URL('./captain-values.json', import.meta.url), 'utf8'));
 
 /** Theme colours, set as `dark.<colour>` or `light.<colour>`. */
 export const THEME_COLOURS = [
@@ -54,8 +54,8 @@ const COLOUR_PRESETS = [
 // The Animated backgrounds a theme may name ("video" needs a file on the computer).
 const LIVE_STYLES = ['aurora', 'ink', 'drift', 'nebula', 'silk', 'bokeh', 'waves', 'mesh'];
 
-// Window colours a theme may not use as they are: the ones Ghostex's removed built-in presets
-// wrote. Every Ghostex (computer and phone) takes "Custom with exactly this colour" to mean
+// Window colours a theme may not use as they are: the ones Captain's removed built-in presets
+// wrote. Every Captain (computer and phone) takes "Custom with exactly this colour" to mean
 // "still on a removed preset" and puts that appearance back to Default, so a theme with one would
 // undo itself. Change the colour by one step (#181921 to #181922); nobody can see the difference.
 export const RESERVED_WINDOW_COLOURS = new Set([
@@ -71,9 +71,9 @@ const choice = (...values) => ({ type: 'choice', values });
 const colour = { type: 'colour' };
 // The window colour of a Custom dark or light mode.
 const windowColour = { type: 'colour', notReserved: true };
-// A terminal palette is one of the names Settings > Themes lists (GHOSTEX_VALUES.palettes).
+// A terminal palette is one of the names Settings > Themes lists (CAPTAIN_VALUES.palettes).
 const palette = { type: 'palette' };
-// One of Ghostex's own artworks by id, or none. A theme's own artwork is its `artwork` file instead.
+// One of Captain's own artworks by id, or none. A theme's own artwork is its `artwork` file instead.
 const builtInArtwork = { type: 'artwork' };
 
 /** Settings a theme of either mode may set. */
@@ -119,14 +119,14 @@ const LIGHT = {
   terminalGhosttyLightTheme: palette,
 };
 
-/** The settings that are numbers: Ghostex's own range and step for each is in ghostex-values.json. */
+/** The settings that are numbers: Captain's own range and step for each is in captain-values.json. */
 export const NUMBER_KEYS = Object.entries({ ...SHARED, ...DARK, ...LIGHT })
   .filter(([, rule]) => rule.type === 'number')
   .map(([key]) => key);
 
-// Whether `value` sits on Ghostex's own range and step for `key` (steps count from its minimum).
-function onGhostexStep(key, value) {
-  const range = GHOSTEX_VALUES.numbers[key] ?? {};
+// Whether `value` sits on Captain's own range and step for `key` (steps count from its minimum).
+function onCaptainStep(key, value) {
+  const range = CAPTAIN_VALUES.numbers[key] ?? {};
   if (typeof range.min === 'number' && value < range.min) return false;
   if (typeof range.max === 'number' && value > range.max) return false;
   if (typeof range.step === 'number' && range.step > 0 && typeof range.min === 'number') {
@@ -137,7 +137,7 @@ function onGhostexStep(key, value) {
 }
 
 function numberHint(key) {
-  const range = GHOSTEX_VALUES.numbers[key] ?? {};
+  const range = CAPTAIN_VALUES.numbers[key] ?? {};
   return typeof range.step === 'number' ? `, in steps of ${range.step}` : '';
 }
 
@@ -197,7 +197,7 @@ function ruleFor(key, mode) {
 
 /**
  * Checks a theme's settings (`{ key: "value" }`, every value written as text the way
- * `ghostex theme set key=value` takes it). Returns the problems; none means it reads.
+ * `captain theme set key=value` takes it). Returns the problems; none means it reads.
  */
 export function validateThemeSettings(settings, mode) {
   const errors = [];
@@ -233,12 +233,12 @@ export function validateThemeSettings(settings, mode) {
         if (!(rule.allowEmpty && text === '') && !HEX_COLOUR.test(text)) {
           errors.push(`${key}: "${value}" is not a colour like #1a1b23`);
         } else if (rule.notReserved && RESERVED_WINDOW_COLOURS.has(text.toLowerCase())) {
-          errors.push(`${key}: "${value}" is a removed preset's colour, which Ghostex resets to Default; change it by one step`);
+          errors.push(`${key}: "${value}" is a removed preset's colour, which Captain resets to Default; change it by one step`);
         }
         break;
       case 'number': {
         const parsed = Number(text);
-        if (!DECIMAL.test(text) || parsed < rule.min || parsed > rule.max || !onGhostexStep(key, parsed)) {
+        if (!DECIMAL.test(text) || parsed < rule.min || parsed > rule.max || !onCaptainStep(key, parsed)) {
           errors.push(`${key}: "${value}" must be a number from ${rule.min} to ${rule.max}${numberHint(key)}`);
         }
         break;
@@ -250,13 +250,13 @@ export function validateThemeSettings(settings, mode) {
         if (!rule.values.includes(text)) errors.push(`${key}: "${value}" must be one of ${rule.values.join(', ')}`);
         break;
       case 'palette':
-        if (!GHOSTEX_VALUES.palettes[key]?.includes(text)) {
-          errors.push(`${key}: "${value}" is not a terminal palette Ghostex lists (Settings > Themes > Terminal colours shows the names)`);
+        if (!CAPTAIN_VALUES.palettes[key]?.includes(text)) {
+          errors.push(`${key}: "${value}" is not a terminal palette Captain lists (Settings > Themes > Terminal colours shows the names)`);
         }
         break;
       case 'artwork':
-        if (text !== 'none' && !GHOSTEX_VALUES.artworks.includes(text)) {
-          errors.push(`${key}: "${value}" is not one of Ghostex's own artworks (${GHOSTEX_VALUES.artworks.join(', ')}); a theme's own picture is its "artwork" file`);
+        if (text !== 'none' && !CAPTAIN_VALUES.artworks.includes(text)) {
+          errors.push(`${key}: "${value}" is not one of Captain's own artworks (${CAPTAIN_VALUES.artworks.join(', ')}); a theme's own picture is its "artwork" file`);
         }
         break;
       default:

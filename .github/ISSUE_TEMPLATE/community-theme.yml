@@ -1,12 +1,12 @@
 name: Community theme
-description: Share a theme you made for Ghostex. Ghostex fills this form in for you from Settings > Themes > Your themes > Submit to Community themes.
+description: Share a theme you made for Captain. Captain fills this form in for you from Settings > Themes > Your themes > Submit to Community themes.
 title: "Community theme: "
 labels: ["theme"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for sharing a theme. If Ghostex opened this page for you, everything but the screenshot is already filled in: paste your screenshot into its box and press **Create**.
+        Thanks for sharing a theme. If Captain opened this page for you, everything but the screenshot is already filled in: paste your screenshot into its box and press **Create**.
 
         We review the colours, make the theme's picture ourselves and add it to Community themes. Your screenshot is only for the review.
   - type: input
@@ -45,7 +45,7 @@ body:
     id: theme-values
     attributes:
       label: Values
-      description: One `key=value` per line, as `ghostex theme submit` or the Submit dialog writes them. Please leave them as Ghostex filled them in.
+      description: One `key=value` per line, as `captain theme submit` or the Submit dialog writes them. Please leave them as Captain filled them in.
       render: text
     validations:
       required: true
@@ -53,7 +53,7 @@ body:
     id: theme-screenshot
     attributes:
       label: Screenshot
-      description: Paste or drag in a screenshot of your Ghostex window with the theme on. It is only a preview for the review; it is not used as the theme's picture.
+      description: Paste or drag in a screenshot of your Captain window with the theme on. It is only a preview for the review; it is not used as the theme's picture.
     validations:
       required: false
   - type: textarea

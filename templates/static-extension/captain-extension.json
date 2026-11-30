@@ -1,8 +1,8 @@
 {
-  "$schema": "../../schemas/ghostex-extension.schema.json",
+  "$schema": "../../schemas/captain-extension.schema.json",
   "name": "static-extension",
   "title": "Static Extension",
-  "description": "A minimal self-contained Ghostex popup served by the built-in static server.",
+  "description": "A minimal self-contained Captain popup served by the built-in static server.",
   "version": "0.1.0",
   "author": "Your Name",
   "icon": "icon.svg",
@@ -23,7 +23,7 @@
       "description": "Text shown by the example interface.",
       "type": "textfield",
       "required": false,
-      "default": "Hello from Ghostex",
+      "default": "Hello from Captain",
       "placeholder": "Enter a greeting"
     }
   ],
